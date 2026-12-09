@@ -8,6 +8,11 @@ ENTRY_TEXT = (
 
 
 def main():
+    """Write the entry (limit 180 characters) verbatim to entry.txt.
+
+    Create the directory if needed, using MAKEFUN_OUTPUT_DIR when set or
+    /output by default. Write UTF-8 without adding a trailing newline.
+    """
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
